@@ -1,0 +1,27 @@
+# Decisiones técnicas y evolución del prototipo
+
+El Proyecto Terminal buscó reunir en una aplicación web el registro y seguimiento de las órdenes de entrega de equipaje (BDO) de Crew and Bag. El personal trabajaba con formularios impresos y hojas de Excel. Reunir los datos de cada orden también permitía usar esos registros para consultar estados, volúmenes y tiempos de entrega. [Informe técnico](informe-tecnico.md)
+
+## Decisiones de la entrega académica
+
+| Decisión | Motivo y efecto en la implementación | Evidencia |
+| --- | --- | --- |
+| Usar Angular y TypeScript para la interfaz | La documentación académica destaca la estructura modular de Angular y su uso para construir interfaces dinámicas. En el prototipo, la interfaz reúne los formularios, la navegación y las vistas de reportes, usuarios e indicadores. | Documentación académica, §3.4.1 · [Arquitectura de la interfaz](arquitectura.md) |
+| Usar FastAPI para la API | El equipo documentó el soporte de Python para tipado y asincronía en FastAPI. El framework aporta validación de solicitudes y documentación de la API. La aplicación expone operaciones de usuarios, reportes e indicadores por HTTP. | Documentación académica, §3.4.4 · [Aplicación FastAPI](https://github.com/cyrt-dev/PtBackend/blob/d4bdf9eee35a6c1a45395743d6cdee68c7c48b62/main.py) |
+| Usar MongoDB para la persistencia | La documentación académica destaca la flexibilidad del modelo de documentos. El backend accede a MongoDB con PyMongo y guarda las cuentas y las órdenes en las colecciones `users` y `reports`. | Documentación académica, §3.4 · [Cliente de MongoDB](https://github.com/cyrt-dev/PtBackend/blob/d4bdf9eee35a6c1a45395743d6cdee68c7c48b62/db/client.py) |
+| Mantener la interfaz y la API en repositorios separados | `PtFrontend` contiene la interfaz y `PtBackend` contiene la API y el acceso a la base de datos. Cada repositorio tiene su propio entorno de desarrollo. El motivo específico para elegir dos repositorios queda por confirmar. | [PtFrontend](https://github.com/cyrt-dev/PtFrontend) · [PtBackend](https://github.com/cyrt-dev/PtBackend) |
+| Identificar las sesiones con JWT y aplicar permisos por rol | El prototipo distingue operadores, supervisores y administradores. Angular controla la navegación y FastAPI verifica el acceso de cada operación. Por ejemplo, el panel de indicadores requiere el rol administrador y el listado de BDO se acota por zona para operadores y supervisores. El criterio detrás de la asignación exacta de permisos queda por confirmar. | [Autenticación en la API](https://github.com/cyrt-dev/PtBackend/blob/d4bdf9eee35a6c1a45395743d6cdee68c7c48b62/utils/auth.py) · [Matriz de acciones por rol](flujo-bdo.md) |
+
+La propuesta académica contemplaba una arquitectura de microservicios. La implementación agrupa usuarios, reportes e indicadores en una sola aplicación FastAPI, con un router para cada módulo. El motivo de esa diferencia queda por confirmar. [Arquitectura de la aplicación](arquitectura.md)
+
+## Evolución del prototipo
+
+1. **Diseño y revisión con la empresa.** El equipo siguió un proceso de desarrollo rápido de aplicaciones (RAD). Revisó el prototipo con el personal encargado de las BDO y usó sus comentarios para ajustar el diseño, la presentación de reportes y las opciones de consulta. Documentación académica, pp. 31–38 y 43–45.
+2. **Integración con la API en octubre de 2024.** El frontend incorporó la consulta de reportes de la API. Después añadió la actualización de estados y restringió la navegación según los permisos de la cuenta. [Consulta de reportes](https://github.com/cyrt-dev/PtFrontend/commit/cc2b8eb0ab4b080afd0a18baa90812737cdd1489) · [Actualización de estados](https://github.com/cyrt-dev/PtFrontend/commit/d5b91f248d24b2ffd60a0981d345fc6f6c8ae6b3) · [Restricción de rutas](https://github.com/cyrt-dev/PtFrontend/commit/9f3fdad38e705530f8e936ccac022cae7b3286a5)
+3. **Indicadores y filtros.** En octubre, el frontend incorporó consultas para el tablero y una gráfica de área. En noviembre, el backend integró cambios en los filtros. La documentación académica también registra ajustes al tablero y a los filtros a partir de la retroalimentación. [Integración de indicadores en el frontend](https://github.com/cyrt-dev/PtFrontend/commit/af9e07f02da9d46443ff9794f203af3fcdbc193c) · [Ajustes de filtros en el backend](https://github.com/cyrt-dev/PtBackend/commit/1db421e7c7419a2434a840466fb95f410a31eaa7)
+4. **Integración de la versión académica.** El 22 de noviembre de 2024 se integraron cambios de ambos componentes en sus respectivas ramas `main`. Los PR registran el punto de integración en cada repositorio. [Integración de PtFrontend](https://github.com/cyrt-dev/PtFrontend/pull/32) · [Integración de PtBackend](https://github.com/cyrt-dev/PtBackend/pull/16)
+
+## Recuperación del entorno en la Fase 0
+
+- **Alinear las versiones de Angular.** Se alinearon Angular, CLI, Material y SSR en la serie 19.2 para recuperar la instalación desde un checkout limpio y el arranque local. Se verificaron la instalación, la respuesta de la pantalla de inicio de sesión y la compilación para navegador y servidor. [CBAG-3](https://github.com/cyrt-dev/PtFrontend/pull/39)
+- **Adoptar pnpm en el frontend.** Se fijó pnpm en la versión 11.29.0, se trasladaron las resoluciones al nuevo archivo de bloqueo y se configuró una política explícita para los scripts de instalación de dependencias. El cambio se verificó con una instalación desde cero, el arranque local y la compilación. [CBAG-14](https://github.com/cyrt-dev/PtFrontend/pull/40)
