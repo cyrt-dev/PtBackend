@@ -23,7 +23,7 @@ La aplicación empieza a intervenir cuando la empresa recibe una BDO. El persona
 
 La búsqueda física del equipaje y el traslado siguen siendo actividades de la aerolínea y la empresa de entrega, respectivamente. La firma se recababa en el formulario de entrega. El modelo BDO de referencia guarda datos de la orden y del operador, sin un campo para la firma del receptor.
 
-Consultas de código en [rutas de Angular](https://github.com/cyrt-dev/PtFrontend/blob/6e6236753caf82ec58d51d3b041cbaaf7916a2af/src/app/app.routes.ts), [panel de indicadores](https://github.com/cyrt-dev/PtFrontend/blob/6e6236753caf82ec58d51d3b041cbaaf7916a2af/src/app/screens/dashboard/dashboard.component.ts), [modelo BDO](https://github.com/cyrt-dev/PtBackend/blob/f242febc622f873a17a7ef114035d63b5745a5e8/models/report.py) y [router de reportes](https://github.com/cyrt-dev/PtBackend/blob/f242febc622f873a17a7ef114035d63b5745a5e8/routers/reports.py).
+La implementación se puede consultar en las [rutas de Angular](https://github.com/cyrt-dev/PtFrontend/blob/6e6236753caf82ec58d51d3b041cbaaf7916a2af/src/app/app.routes.ts), [panel de indicadores](https://github.com/cyrt-dev/PtFrontend/blob/6e6236753caf82ec58d51d3b041cbaaf7916a2af/src/app/screens/dashboard/dashboard.component.ts), [modelo BDO](https://github.com/cyrt-dev/PtBackend/blob/f242febc622f873a17a7ef114035d63b5745a5e8/models/report.py) y [router de reportes](https://github.com/cyrt-dev/PtBackend/blob/f242febc622f873a17a7ef114035d63b5745a5e8/routers/reports.py).
 
 ## 3. Arquitectura y decisiones
 
@@ -59,7 +59,7 @@ Durante la recuperación se hizo una comprobación independiente en PtBackend co
 
 ## 6. Referencias de la entrega
 
-Las siguientes revisiones sirven como referencia histórica de la entrega académica del **28 de noviembre de 2024**. Ambas se integraron el 22 de noviembre y eran las últimas revisiones de `main` en sus respectivos repositorios a la fecha de la entrega. La revisión exacta utilizada en la presentación queda pendiente de confirmar.
+Las siguientes revisiones sirven como referencia histórica de la entrega académica de **noviembre de 2024**. Ambas se integraron el 22 de noviembre y eran las últimas revisiones de `main` en sus respectivos repositorios al 28 de noviembre de 2024. La revisión exacta utilizada en la presentación queda pendiente de confirmar.
 
 | Repositorio | Revisión de referencia |
 | --- | --- |
