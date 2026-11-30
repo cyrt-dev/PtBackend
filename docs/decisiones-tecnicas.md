@@ -12,7 +12,7 @@ El Proyecto Terminal buscó reunir en una aplicación web el registro y seguimie
 | Mantener la interfaz y la API en repositorios separados | `PtFrontend` contiene la interfaz y `PtBackend` contiene la API y el acceso a la base de datos. Cada repositorio tiene su propio entorno de desarrollo. El motivo específico para elegir dos repositorios queda por confirmar. | [PtFrontend](https://github.com/cyrt-dev/PtFrontend) · [PtBackend](https://github.com/cyrt-dev/PtBackend) |
 | Identificar las sesiones con JWT y aplicar permisos por rol | El prototipo distingue operadores, supervisores y administradores. Angular controla la navegación y FastAPI verifica el acceso de cada operación. Por ejemplo, el panel de indicadores requiere el rol administrador y el listado de BDO se acota por zona para operadores y supervisores. El criterio detrás de la asignación exacta de permisos queda por confirmar. | [Autenticación en la API](https://github.com/cyrt-dev/PtBackend/blob/d4bdf9eee35a6c1a45395743d6cdee68c7c48b62/utils/auth.py) · [Matriz de acciones por rol](flujo-bdo.md) |
 
-La propuesta académica contemplaba una arquitectura de microservicios. La implementación agrupa usuarios, reportes e indicadores en una sola aplicación FastAPI, con un router para cada módulo. El motivo de esa diferencia queda por confirmar. [Arquitectura de la aplicación](arquitectura.md)
+El equipo decidió agrupar los módulos de usuarios, reportes e indicadores en una sola aplicación FastAPI. Cada módulo tiene su propio router y los tres se ejecutan en el mismo servicio. [Arquitectura de la aplicación](arquitectura.md)
 
 ## Evolución del prototipo
 
