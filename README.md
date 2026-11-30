@@ -1,10 +1,12 @@
-# Crew and Bag · Backend
+# Sistema de gestión de entregas de equipaje · Backend
 
-Crew and Bag se desarrolló como Proyecto Terminal de Ingeniería en Datos e Inteligencia Organizacional para una empresa que recolecta equipaje recuperado en el aeropuerto y lo entrega en el destino del pasajero. La operación se organiza a partir de las Órdenes de Entrega de Equipaje (BDO, por *Baggage Delivery Order*) emitidas por las aerolíneas.
+Este sistema se desarrolló como Proyecto Terminal de Ingeniería en Datos e Inteligencia Organizacional para **Crew and Bag**, una empresa que recolecta equipaje recuperado en el aeropuerto y lo entrega en el destino del pasajero. La operación se organiza a partir de las Órdenes de Entrega de Equipaje (BDO, por *Baggage Delivery Order*) emitidas por las aerolíneas.
 
 El equipo de la empresa utilizaba formularios impresos y hojas de Excel para dar seguimiento a las órdenes. Con el aumento del volumen de reportes, consultar casos anteriores y reunir información para revisar la operación exigía buscar en varios registros. El proyecto buscó centralizar los datos de cada orden para que el personal pudiera consultarlos durante la entrega y utilizarlos después para revisar los resultados de la operación.
 
 Este repositorio contiene la API en FastAPI que consume [PtFrontend](https://github.com/cyrt-dev/PtFrontend). La API gestiona el inicio de sesión, aplica permisos según el rol y utiliza MongoDB para almacenar las órdenes y las cuentas del personal.
+
+El [informe técnico de la entrega académica de 2024](docs/informe-tecnico.md) describe el proceso original, el alcance de la aplicación y la evidencia de las pruebas.
 
 ## Órdenes de entrega e indicadores
 
