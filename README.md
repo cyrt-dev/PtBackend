@@ -12,6 +12,8 @@ La [guía de arquitectura](docs/arquitectura.md) explica cómo se conectan Angul
 
 La [guía del flujo de BDO](docs/flujo-bdo.md) describe el registro de una orden, sus cambios de estado y las acciones disponibles por rol.
 
+El [registro de decisiones técnicas](docs/decisiones-tecnicas.md) explica las elecciones del equipo y cómo evolucionó el prototipo.
+
 ## Órdenes de entrega e indicadores
 
 Cada orden registra datos como la aerolínea, el número de BDO, la referencia, la zona de entrega y el destino. El personal puede actualizar el estado de la orden a medida que avanza su gestión. El sistema contempla cuatro estados: **Pendiente**, **Activo**, **Finalizado** y **Facturado**.
