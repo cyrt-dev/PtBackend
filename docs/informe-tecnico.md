@@ -66,4 +66,4 @@ Las siguientes revisiones sirven como referencia histórica de la entrega acadé
 | PtFrontend | [`6e62367`](https://github.com/cyrt-dev/PtFrontend/commit/6e6236753caf82ec58d51d3b041cbaaf7916a2af) |
 | PtBackend | [`f242feb`](https://github.com/cyrt-dev/PtBackend/commit/f242febc622f873a17a7ef114035d63b5745a5e8) |
 
-Para consultar el arranque de las ramas actuales, véanse los README de [PtBackend](../README.md) y [PtFrontend](https://github.com/cyrt-dev/PtFrontend).
+Para preparar el entorno local, consulta el [README de este repositorio](../README.md).
