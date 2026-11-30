@@ -10,6 +10,8 @@ El [informe técnico de la entrega académica de 2024](docs/informe-tecnico.md) 
 
 La [guía de arquitectura](docs/arquitectura.md) explica cómo se conectan Angular, FastAPI y MongoDB y describe el recorrido de una consulta de BDO.
 
+La [guía del flujo de BDO](docs/flujo-bdo.md) describe el registro de una orden, sus cambios de estado y las acciones disponibles por rol.
+
 ## Órdenes de entrega e indicadores
 
 Cada orden registra datos como la aerolínea, el número de BDO, la referencia, la zona de entrega y el destino. El personal puede actualizar el estado de la orden a medida que avanza su gestión. El sistema contempla cuatro estados: **Pendiente**, **Activo**, **Finalizado** y **Facturado**.
