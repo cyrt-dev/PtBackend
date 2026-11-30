@@ -14,6 +14,8 @@ La [guía del flujo de BDO](docs/flujo-bdo.md) describe el registro de una orden
 
 El [registro de decisiones técnicas](docs/decisiones-tecnicas.md) explica las elecciones del equipo y cómo evolucionó el prototipo.
 
+La [guía de la API y el modelo de datos](docs/api-y-datos.md) reúne las rutas, los permisos y ejemplos de cómo se registran las cuentas y las BDO.
+
 ## Órdenes de entrega e indicadores
 
 Cada orden registra datos como la aerolínea, el número de BDO, la referencia, la zona de entrega y el destino. El personal puede actualizar el estado de la orden a medida que avanza su gestión. El sistema contempla cuatro estados: **Pendiente**, **Activo**, **Finalizado** y **Facturado**.
