@@ -6,6 +6,8 @@ El equipo de la empresa utilizaba formularios impresos y hojas de Excel para dar
 
 Este repositorio contiene la API en FastAPI que consume [PtFrontend](https://github.com/cyrt-dev/PtFrontend). La API gestiona el inicio de sesión, aplica permisos según el rol y utiliza MongoDB para almacenar las órdenes y las cuentas del personal.
 
+El [informe técnico de la entrega académica de 2024](docs/informe-tecnico.md) describe el proceso original, el alcance de Crew and Bag y la evidencia de las pruebas.
+
 ## Órdenes de entrega e indicadores
 
 Cada orden registra datos como la aerolínea, el número de BDO, la referencia, la zona de entrega y el destino. El personal puede actualizar el estado de la orden a medida que avanza su gestión. El sistema contempla cuatro estados: **Pendiente**, **Activo**, **Finalizado** y **Facturado**.
